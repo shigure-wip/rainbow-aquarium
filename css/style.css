@@ -346,7 +346,7 @@ body {
 /*  */
 .event-container {
   position: relative;
-  max-width: 360px;
+  width: 360px;
   height: 540px;
   border-radius: 36px;
   background: url(../img/eventgrid.png) no-repeat center/cover;
@@ -405,6 +405,9 @@ body {
     .toeventInner {
       flex-direction: column;
       gap: 72px;
+      & > div {
+        flex: 0 1 auto;
+      }
     }
     .eventAcce {
       &.tl,
