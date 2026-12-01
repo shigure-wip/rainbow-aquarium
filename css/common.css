@@ -39,6 +39,8 @@ header {
     align-items: center;
     .logo {
       height: 80px;
+      padding-left: 0;
+      margin-left: 0;
       img {
         height: 100%;
         object-fit: contain;
