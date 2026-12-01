@@ -74,7 +74,7 @@ body {
     align-items: center;
   }
   .main-time {
-    position: relative;
+    position: absolute;
     right: 0;
     bottom: 48px;
     padding: 8px 48px;
@@ -104,6 +104,26 @@ body {
   }
 }
 
+/* header&nav @media************************************* */
+
+@media (max-width: 767px) {
+  .main-visual-text {
+    padding: 16px 8px;
+    h1 {
+      display: block;
+      font-size: 56px;
+      margin: calc(50vh - 72px) auto 0;
+      transform: translate(0, 0);
+      text-align: center;
+    }
+    .main-time {
+      margin-left: 0;
+      width: 100%;
+      bottom: 24px;
+    }
+  }
+}
+
 /* top-nav */
 
 .top-nav {
@@ -121,8 +141,21 @@ body {
       transition: 0.4s;
       &:hover {
         opacity: 0.7;
-        scale: 1.05;
       }
+      &:active {
+        translate: 0 12px;
+      }
+    }
+  }
+}
+
+/* topnav @media************************************* */
+
+@media (max-width: 767px) {
+  .top-nav {
+    padding: 24px 16px;
+    ul {
+      grid-template-columns: repeat(2, 1fr);
     }
   }
 }
@@ -170,6 +203,27 @@ body {
   }
 }
 
+/* header&nav @media************************************* */
+
+@media (max-width: 767px) {
+  .news {
+    background-size: cover;
+    padding: 400px 16px 264px;
+
+    dl {
+      .newslist {
+        flex-direction: column;
+        dt {
+          padding: 3px 8px;
+          background: #2b6ec7;
+          border-radius: 24px;
+          width: fit-content;
+        }
+      }
+    }
+  }
+}
+
 /* 固定背景画像 */
 .fixedbg {
   background: url(../img/fixedimg.png) no-repeat;
@@ -190,7 +244,6 @@ body {
   width: 100%;
   max-width: 1000px;
   margin: 0 auto;
-  height: 640px;
   display: flex;
   align-items: center;
   div {
@@ -216,11 +269,25 @@ body {
   }
 }
 
+/* header&nav @media************************************* */
+
+@media (max-width: 767px) {
+  .ikimono {
+    flex-direction: column;
+    gap: 24px;
+    .ikimono-img {
+      width: 276px;
+      height: 375px;
+    }
+  }
+}
+
 /* event */
 
 .toevent {
   /* height: 900px; */
   background: url(../img/gradeimg.png) no-repeat;
+  background-size: cover;
   position: relative;
   .toeventInner {
     width: 100%;
@@ -330,11 +397,49 @@ body {
   }
 }
 
-/* access */
+/* header&nav @media************************************* */
+
+@media (max-width: 767px) {
+  .toevent {
+    .toeventInner {
+      flex-direction: column;
+      gap: 72px;
+    }
+    .eventAcce {
+      &.tl,
+      &.cb {
+        display: none;
+      }
+      &.pg {
+        top: auto;
+        bottom: 0;
+        right: 50%;
+        transform: translate(50%, 0);
+      }
+    }
+  }
+
+  .toEventText {
+    .backtitle {
+      font-size: 80px;
+      top: 0px;
+    }
+  }
+
+  .event-container {
+    .event-cham {
+      top: -42px;
+      left: -8px;
+    }
+  }
+}
+
+/* access***************** */
 
 .access {
   width: 100%;
   background-color: #1f4b7a;
+  color: #fff;
   .accessInner {
     width: 100%;
     max-width: 1000px;
@@ -342,6 +447,7 @@ body {
     padding: 160px 0px 226px;
     display: flex;
     align-items: center;
+    gap: 56px;
     .map {
       width: 96%;
       max-width: 520px;
@@ -349,6 +455,63 @@ body {
       iframe {
         width: 100%;
         height: 100%;
+      }
+    }
+
+    .accessText {
+      position: relative;
+      width: 50%;
+      z-index: 2;
+      h2 {
+        font-size: 40px;
+        margin-bottom: 16px;
+      }
+      .a-t-content {
+        margin-bottom: 36px;
+      }
+
+      .backtitle {
+        font-size: 128px;
+        position: absolute;
+        top: -72px;
+        left: 0;
+        z-index: -1;
+        -webkit-text-stroke: #2c60a2 3px;
+        color: transparent;
+      }
+      .backImg {
+        position: absolute;
+        z-index: -1;
+        bottom: -240px;
+        right: 0px;
+      }
+    }
+  }
+}
+
+/* header&nav @media************************************* */
+
+@media (max-width: 767px) {
+  .access {
+    .accessInner {
+      flex-direction: column-reverse;
+      .accessText {
+        width: 90%;
+        text-align: center;
+        .topage {
+          margin: 0 auto;
+        }
+        .backtitle {
+          font-size: 80px;
+          top: -56px;
+          left: 50%;
+          transform: translate(-50%, 0);
+        }
+        .backImg {
+          bottom: -640px;
+          right: 50%;
+          transform: translate(50%, 0);
+        }
       }
     }
   }

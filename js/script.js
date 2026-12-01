@@ -42,15 +42,17 @@ setInterval(function () {
 // nowtime
 function setTime() {
   const hour = new Date().getHours();
-  const time = document.getElementById("status");
+  const times = document.querySelectorAll("#status, #sp-status");
 
-  if (hour >= 10 && hour < 17) {
-    time.textContent = "OPEN";
-    time.style.color = "#4386dc";
-  } else {
-    time.textContent = "CLOSE";
-    time.style.color = "#333";
-  }
+  times.forEach(function (time) {
+    if (hour >= 10 && hour < 17) {
+      time.textContent = "OPEN";
+      time.style.color = "#4386dc";
+    } else {
+      time.textContent = "CLOSE";
+      time.style.color = "#333";
+    }
+  });
 }
 
 // hummenu
