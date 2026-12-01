@@ -1,3 +1,6 @@
+// safariでも:activeが効くように
+document.addEventListener("touchstart", function () {}, true);
+
 // 共通html読込
 document.addEventListener("DOMContentLoaded", async () => {
   // @ts-ignore
