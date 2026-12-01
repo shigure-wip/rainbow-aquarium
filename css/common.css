@@ -71,6 +71,11 @@ header {
   }
 }
 @media (max-width: 767px) {
+  header {
+    .inner {
+      padding: 8px 0;
+    }
+  }
   #nowtime {
     display: none;
   }
