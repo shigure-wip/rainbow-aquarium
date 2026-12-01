@@ -1,0 +1,239 @@
+@charset "utf-8";
+
+.wrap {
+  margin-top: 0;
+  color: #fff;
+}
+
+/* mainVisual********************************************** */
+.mainVisual {
+  width: 100%;
+  height: 400px;
+  margin-bottom: 48px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: url(../img/acces-mainVisual.png) no-repeat center/cover;
+  h1 {
+    font-size: 48px;
+    text-align: center;
+  }
+}
+
+/*  */
+.caption {
+  font-size: 36px;
+  font-weight: 500;
+  text-align: center;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+  letter-spacing: 0.07em;
+  margin-bottom: 64px;
+  color: #fff;
+}
+
+.innerLink {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  margin-bottom: 160px;
+  a {
+    display: block;
+    width: 250px;
+    height: 86px;
+  }
+}
+
+/* @media********************************************************* */
+@media (max-width: 767px) {
+  .mainVisual {
+    h1 {
+      padding-top: 48px;
+    }
+  }
+
+  .caption {
+    font-weight: 600;
+    line-height: 1.6;
+    font-size: 20px;
+    padding: 0px 8px;
+  }
+
+  .innerLink {
+    flex-direction: column;
+    gap: 36px;
+  }
+}
+
+/* h2****************************************** */
+.waveH2 {
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  padding-top: 12px;
+  color: #1f4b7a;
+  height: 180px;
+  background: url(../img/ac-h2-bc.png) no-repeat center/cover;
+}
+
+/* 1000px************************************** */
+
+.secWrap {
+  width: 96%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* access************************** */
+#access {
+  margin-bottom: 160px;
+  h2 {
+    margin-bottom: 88px;
+  }
+  .secWrap {
+    display: flex;
+    margin-bottom: 88px;
+    .accessContent {
+      flex: 1;
+      border-left: 4px solid #fff;
+      padding: 0 8px;
+      p {
+        font-weight: bold;
+      }
+      h3 {
+        display: flex;
+        gap: 8px;
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 12px;
+        &::before {
+          content: "";
+          background: url(../img/car.png) no-repeat center/contain;
+          display: block;
+          width: 46px;
+          height: 46px;
+          position: relative;
+          top: 8px;
+        }
+      }
+      &:last-child {
+        h3::before {
+          content: "";
+          background: url(../img/train.png) no-repeat center/contain;
+        }
+      }
+    }
+  }
+
+  .map {
+    width: 96%;
+    max-width: 952px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    iframe {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+/* @media********************************************************* */
+@media (max-width: 767px) {
+  #access {
+    .secWrap {
+      width: 90%;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .map {
+      aspect-ratio: 1 / 1;
+    }
+  }
+}
+
+/* place********************************* */
+#plice {
+  position: relative;
+  h2 {
+    margin-bottom: 64px;
+  }
+  table {
+    margin: 0 auto;
+    font-size: 20px;
+
+    th:not(.middleHead),
+    td {
+      border: 1px solid #5492d4;
+      color: #3271cf;
+      padding: 16px 88px;
+      background-color: #fff;
+    }
+
+    thead .head,
+    tbody .middleHead {
+      padding: 16px 88px;
+
+      background-color: #3271cf;
+      color: #fff;
+    }
+
+    .middleHead {
+      font-size: 16px;
+    }
+
+    tr {
+      border-spacing: 8px;
+    }
+  }
+
+  .pliceAcce {
+    img {
+      position: absolute;
+      width: auto;
+      display: block;
+    }
+    .sh {
+      width: 280px;
+      left: 24px;
+      bottom: -8px;
+    }
+    .az {
+      width: 160px;
+      right: 140px;
+      top: 240px;
+    }
+    .ka {
+      width: 96px;
+      right: 120px;
+      bottom: -64px;
+    }
+  }
+}
+
+/* @media********************************************************* */
+@media (max-width: 767px) {
+  #plice {
+    table {
+      th:not(.middleHead),
+      td {
+        padding: 16px 28px;
+      }
+
+      thead .head,
+      tbody .middleHead {
+        padding: 16px 8px;
+      }
+    }
+
+    .pliceAcce {
+      .az,
+      .sh {
+        display: none;
+      }
+      .ka {
+        bottom: -122px;
+      }
+    }
+  }
+}
