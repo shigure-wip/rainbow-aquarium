@@ -115,6 +115,8 @@ header {
   background-repeat: no-repeat;
   cursor: pointer;
   transition: translate 0.3s;
+
+  animation: huwa 2.5s ease-in-out infinite;
   &:active {
     translate: 0 8px;
   }
@@ -344,10 +346,31 @@ footer {
 @keyframes gura {
   0%,
   100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 3deg;
+  }
+  75% {
     rotate: -3deg;
   }
-  50% {
-    rotate: 3deg;
+}
+
+#totop:hover {
+  animation: pyon 1s ease-out infinite;
+}
+
+@keyframes pyon {
+  0%,
+  50%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 0 -8px;
+  }
+  75% {
+    translate: 0 -16px;
   }
 }
 
@@ -374,6 +397,8 @@ footer {
     display: flex;
     padding: 20px 24px;
     justify-content: space-between;
+    transition: all 0.2s;
+
     p {
       color: #fff;
     }
@@ -384,8 +409,27 @@ footer {
   }
   &:hover {
     width: 280px;
+    a {
+      padding-right: 4px;
+      padding-left: 16px;
+      img {
+        animation: shake 0.4s ease 2;
+      }
+    }
   }
   &:active {
     translate: 0 4px;
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 8deg;
+  }
+  75% {
+    rotate: -8deg;
   }
 }
