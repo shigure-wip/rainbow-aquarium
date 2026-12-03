@@ -294,6 +294,7 @@ body {
   background: url(../img/gradeimg.png) no-repeat;
   background-size: cover;
   position: relative;
+  z-index: 2;
   .toeventInner {
     width: 100%;
     max-width: 1000px;
@@ -305,6 +306,7 @@ body {
   }
   .eventAcce {
     position: absolute;
+    z-index: -1;
     &.tl {
       width: 147px;
       top: 280px;
