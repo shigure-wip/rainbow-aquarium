@@ -57,6 +57,14 @@ header {
   }
 }
 
+.toform {
+  width: 12%;
+  max-width: 96px;
+  position: fixed;
+  top: 24%;
+  right: 0;
+}
+
 #nowtime {
   background-image: url(../img/open.png);
   background-position: center;
@@ -431,5 +439,129 @@ footer {
   }
   75% {
     rotate: -8deg;
+  }
+}
+
+.waveH2 {
+  margin-bottom: 88px;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  padding-top: 12px;
+  color: #1f4b7a;
+  height: 180px;
+  background: url(../img/ac-h2-bc.png) no-repeat;
+  background-size: 100% 100%;
+}
+@media (max-width: 1100px) {
+  .waveH2 {
+    background-size: auto 100%;
+  }
+}
+
+#loding {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 9999;
+  background-color: #1f4b7a;
+  .inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-content: center;
+  }
+  #lodingText {
+    color: #fff;
+    font-size: 24px;
+    animation: loding 2s infinite;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .lodestate {
+    width: 320px;
+    height: 36px;
+    border-radius: 24px;
+    background-color: #fff;
+    overflow: hidden;
+    .loadmeta {
+      border-radius: 24px;
+
+      width: 90%;
+      height: 100%;
+      background-color: #00caf7;
+      animation: nobi 2s ease-out;
+    }
+  }
+
+  .loadabs {
+    position: absolute;
+
+    &.i1 {
+      width: 240px;
+      bottom: 10vh;
+      right: 6%;
+      animation: huwa 2s ease-in-out infinite;
+    }
+    &.i2 {
+      width: 280px;
+      top: 12vh;
+      left: 6%;
+      animation: huwa 3.5s ease infinite;
+    }
+    &.i3 {
+      width: 112px;
+      bottom: 8vh;
+      left: 45%;
+      animation: huwa 2.2s ease-in infinite;
+    }
+  }
+
+  &.loaded {
+    .lodestate {
+      .loadmeta {
+        width: 100%;
+      }
+    }
+  }
+
+  &.loaded.finish {
+    top: -100vh;
+    display: none;
+    transition: 0.3s;
+  }
+}
+
+@keyframes loding {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes nobi {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 90%;
+  }
+}
+
+@media (max-width: 767px) {
+  #loding {
+    .loadabs {
+      &.i3 {
+        display: none;
+      }
+    }
   }
 }

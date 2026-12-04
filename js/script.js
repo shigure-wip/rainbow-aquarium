@@ -1,6 +1,57 @@
 // safariでも:activeが効くように
 document.addEventListener("touchstart", function () {}, true);
 
+// loading*********************************************************
+document.addEventListener("DOMContentLoaded", () => {
+  const images = Array.from(document.images);
+
+  //
+  const wait = new Promise((resolve) => setTimeout(resolve, 800));
+
+  const loader = new Promise((resolve) => {
+    const total = images.length;
+
+    // もし画像がなかったら完了判定に
+    if (total === 0) return resolve();
+
+    let count = 0;
+
+    // checkProfressという変数に、countに1ずつ足していってすべて完了になった時を判定
+    const checkProgress = () => {
+      count += 1;
+      if (count === total) resolve();
+    };
+
+    // 取得したimgを取り出し、読み込みに関する処理を実行する
+    images.forEach((img) => {
+      if (img.complete) {
+        checkProgress();
+      } else {
+        img.addEventListener("load", checkProgress, { once: true });
+        img.addEventListener("error", checkProgress, { once: true });
+      }
+    });
+  });
+
+  // 猶予と読み込みどちらも終わったら実行
+  Promise.all([wait, loader]).then(() => {
+    onAllLoaded();
+  });
+});
+
+// ローディング完了時の動作レシピ
+function onAllLoaded() {
+  const loadingView = document.getElementById("loding");
+  const loadingState = document.getElementById("lodingText");
+
+  loadingView.classList.add("loaded");
+  loadingState.textContent = "読み込み完了";
+
+  setTimeout(() => {
+    loadingView.classList.add("finish");
+  }, 800);
+}
+
 // 共通html読込
 document.addEventListener("DOMContentLoaded", async () => {
   // @ts-ignore

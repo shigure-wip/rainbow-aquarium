@@ -1,0 +1,566 @@
+@charset "utf-8";
+
+main {
+  color: #fff;
+}
+
+.mainVisual {
+  width: 100%;
+  height: 400px;
+  margin-bottom: 48px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: url(../img/acces-mainVisual.png) no-repeat;
+  background-size: 100% 100%;
+  h1 {
+    font-size: 48px;
+    text-align: center;
+  }
+}
+
+/*  */
+.caption {
+  font-size: 36px;
+  font-weight: 500;
+  text-align: center;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+  letter-spacing: 0.07em;
+  margin-bottom: 64px;
+  color: #fff;
+}
+
+.innerLink {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  margin-bottom: 160px;
+  a {
+    display: block;
+    width: 250px;
+    height: 86px;
+  }
+}
+/* @media********************************************************* */
+@media (max-width: 767px) {
+  .mainVisual {
+    background-size: auto 100%;
+    h1 {
+      padding-top: 48px;
+    }
+  }
+
+  .caption {
+    font-weight: 600;
+    line-height: 1.6;
+    font-size: 20px;
+    padding: 0px 8px;
+  }
+
+  .innerLink {
+    flex-direction: column;
+    gap: 36px;
+  }
+}
+
+dt h2 {
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* **************************** */
+.button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  transition: 0.4s;
+  p {
+    width: 240px;
+    color: #ff776a;
+  }
+}
+
+button[type="submit"] {
+  width: 240px;
+  height: 88px;
+  &:hover {
+    opacity: 0.7;
+  }
+  &:active {
+    translate: 0 8px;
+  }
+
+  input {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* チケット種類選択********************************* */
+.tiket {
+  width: 96%;
+  max-width: 1000px;
+  margin: 0 auto 128px;
+
+  .tiket-select {
+    margin-bottom: 80px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    .atation {
+      text-align: right;
+    }
+
+    .dd {
+      padding: 8px;
+      box-shadow:
+        4px 4px #3c74ed78,
+        -4px -4px #26ca9e78;
+
+      display: flex;
+      justify-content: center;
+
+      .tiketOp {
+        display: grid;
+        place-items: center;
+        input {
+          display: none;
+        }
+        /* label,
+        select {
+          display: block;
+        }
+ */
+        label {
+          cursor: pointer;
+          display: block;
+          width: 320px;
+          height: 88px;
+          background: #fff;
+          color: blue;
+          display: grid;
+          place-items: center;
+          font-size: 20px;
+          font-weight: bold;
+          text-align: center;
+          border: 1px solid #999;
+          margin-bottom: 8px;
+
+          &[for="tiket1"] {
+            color: #1f61a3;
+          }
+          &[for="tiket2"] {
+            color: #e440b5;
+          }
+          &[for="tiket3"] {
+            color: #1fa337;
+          }
+        }
+
+        #tk-select1,
+        #tk-select2,
+        #tk-select3 {
+          width: 247px;
+          height: 24px;
+          margin-bottom: 8px;
+          /* margin: 0 auto; */
+          display: none;
+        }
+
+        #tiket1:checked + label[for="tiket1"] {
+          background-color: #1f61a3;
+          color: #fff;
+        }
+        #tiket2:checked + label[for="tiket2"] {
+          background-color: #e440b5;
+          color: #fff;
+        }
+        #tiket3:checked + label[for="tiket3"] {
+          background-color: #1fa337;
+          color: #fff;
+        }
+
+        #tiket1:checked ~ #tk-select1 {
+          display: block;
+        }
+        #tiket2:checked ~ #tk-select2 {
+          display: block;
+        }
+        #tiket3:checked ~ #tk-select3 {
+          display: block;
+        }
+      }
+    }
+  }
+
+  .date-time {
+    margin-bottom: 80px;
+    dt {
+      margin-bottom: 24px;
+    }
+
+    dd {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        #inDate,
+        #inTime {
+          width: 240px;
+          height: 36px;
+          padding: 0 12px;
+          font-weight: bold;
+          font-size: 16px;
+          color: #1f61a3;
+          border-radius: 16px;
+
+          box-shadow:
+            4px 4px #3c74ed78,
+            -4px -4px #26ca9e78;
+        }
+      }
+    }
+  }
+
+  .pay-select {
+    margin-bottom: 80px;
+    h2 {
+      margin-bottom: 24px;
+    }
+
+    .pay {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+  }
+}
+
+#cresit {
+  box-shadow:
+    4px 4px #3c74ed78,
+    -4px -4px #26ca9e78;
+
+  background: #0b5f9a;
+  margin: 16px auto;
+  padding: 24px 16px;
+  width: 360px;
+  flex-direction: column;
+  gap: 36px;
+  display: none;
+  label {
+    display: flex;
+    justify-content: space-between;
+    span {
+      color: rgb(253, 143, 131);
+    }
+  }
+
+  #secucode {
+    width: 3em;
+  }
+
+  &.active {
+    display: flex;
+  }
+}
+
+#paypay {
+  box-shadow:
+    4px 4px #3c74ed78,
+    -4px -4px #26ca9e78;
+
+  background: #0b5f9a;
+  display: none;
+  margin: 16px auto;
+  padding: 24px 16px;
+  width: 360px;
+  flex-direction: column;
+  gap: 36px;
+  label {
+    display: flex;
+    justify-content: space-between;
+    span {
+      color: rgb(253, 143, 131);
+    }
+  }
+
+  .button {
+    background-color: #fff;
+
+    padding: 16px;
+    color: #1f61a3;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 16px;
+  }
+
+  &.active {
+    display: flex;
+  }
+}
+#conbini {
+  box-shadow:
+    4px 4px #3c74ed78,
+    -4px -4px #26ca9e78;
+
+  background: #0b5f9a;
+  display: none;
+  margin: 16px auto;
+  padding: 24px 16px;
+  width: 360px;
+  flex-direction: column;
+  gap: 36px;
+  label {
+    display: flex;
+    justify-content: space-between;
+    span {
+      color: rgb(253, 143, 131);
+    }
+  }
+
+  .button {
+    background-color: #fff;
+    padding: 16px;
+    color: #1f61a3;
+    font-weight: bold;
+    font-size: 16px;
+    border-radius: 16px;
+  }
+
+  &.active {
+    display: flex;
+  }
+}
+
+.nametel {
+  width: 92%;
+  max-width: 720px;
+  margin: 0 auto;
+  dt {
+    margin-bottom: 24px;
+  }
+  input {
+    height: 28px;
+    margin-left: 1em;
+    padding: 0.5em;
+    box-shadow:
+      4px 4px #3c74ed78,
+      -4px -4px #26ca9e78;
+  }
+
+  dd > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 24px;
+    &:not(:last-child) {
+      margin-bottom: 36px;
+    }
+  }
+  .namegroup {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    justify-content: space-between;
+    label {
+      display: flex;
+    }
+    input {
+      width: 184px;
+    }
+  }
+  .telmail {
+    margin-bottom: 88px;
+    input[type="tel"] {
+      width: 12em;
+    }
+    input[type="email"] {
+      width: 20em;
+    }
+  }
+}
+
+/*  */
+.otoi {
+  width: 96%;
+  max-width: 1000px;
+  margin: 0 auto 24px;
+  display: grid;
+  place-items: center;
+  .nametelotoi {
+    width: 92%;
+    max-width: 720px;
+    margin: 0 auto 24px;
+    input {
+      height: 28px;
+      margin-left: 1em;
+      padding: 0.5em;
+      box-shadow:
+        4px 4px #3c74ed78,
+        -4px -4px #26ca9e78;
+    }
+
+    & > div {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 24px;
+      &:not(:last-child) {
+        margin-bottom: 36px;
+      }
+    }
+    .namegroup {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      justify-content: space-between;
+      label {
+        display: flex;
+      }
+      input {
+        width: 184px;
+      }
+    }
+    .telmail {
+      input[type="tel"] {
+        width: 12em;
+      }
+      input[type="email"] {
+        width: 20em;
+      }
+    }
+  }
+  .messageWrap {
+    margin-bottom: 48px;
+    h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+  }
+  .message {
+    min-width: 360px;
+    width: 100%;
+    max-width: 32em;
+    margin: 0 auto;
+    padding: 8px;
+  }
+}
+/* ********************************************************** */
+@media (max-width: 767px) {
+  .tiket {
+    .tiket-select {
+      .dd {
+        flex-direction: column;
+      }
+      .atation {
+        text-align: left;
+      }
+    }
+
+    .date-time {
+      dd {
+        flex-direction: column;
+        align-items: start;
+        gap: 24px;
+        label {
+          width: 100%;
+          display: flex;
+          justify-content: space-between;
+        }
+      }
+    }
+  }
+
+  .pay-select {
+    .pay {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  .nametel {
+    dd > div {
+      flex-direction: column;
+      padding: 8px 0;
+    }
+    h3 {
+      margin-bottom: 8px;
+    }
+    .namegroup {
+      label {
+        flex-direction: column;
+        align-items: start;
+        gap: 4px;
+        h4 {
+          font-weight: normal;
+          font-size: 16px;
+        }
+      }
+      input {
+        width: 160px;
+        margin-left: 0;
+      }
+    }
+
+    .telmail {
+      label:first-child {
+        margin-bottom: 16px;
+      }
+      label {
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+  }
+
+  .otoi {
+    .nametelotoi {
+      & > div {
+        width: 100%;
+        flex-direction: column;
+        padding: 8px 0;
+      }
+      h3 {
+        margin-bottom: 8px;
+      }
+      .namegroup {
+        label {
+          flex-direction: column;
+          align-items: start;
+          gap: 4px;
+          h4 {
+            font-weight: normal;
+            font-size: 16px;
+          }
+        }
+        input {
+          width: 160px;
+          margin-left: 0;
+        }
+      }
+
+      .telmail {
+        label:first-child {
+          margin-bottom: 16px;
+        }
+        label {
+          display: flex;
+          justify-content: space-between;
+        }
+      }
+    }
+  }
+}

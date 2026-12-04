@@ -105,6 +105,13 @@ body {
 }
 
 /* header&nav @media************************************* */
+@media (max-width: 1024px) {
+  .main-visual-text {
+    .main-time {
+      right: 8%;
+    }
+  }
+}
 
 @media (max-width: 767px) {
   .main-visual-text {
@@ -497,7 +504,17 @@ body {
 }
 
 /* header&nav @media************************************* */
-
+@media (max-width: 1024px) {
+  .access {
+    .accessInner {
+      .accessText {
+        .backtitle {
+          font-size: 96px;
+        }
+      }
+    }
+  }
+}
 @media (max-width: 767px) {
   .access {
     .accessInner {

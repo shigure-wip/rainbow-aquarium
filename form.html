@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/form.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>レインボー水族館｜予約・お問い合わせ</title>
+    <meta name="robots" content="none" />
+  </head>
+  <body>
+    <div id="header"></div>
+
+    <!-- ローディング画面 -->
+    <div id="loding">
+      <div class="inner">
+        <p id="lodingText">読み込み中...。</p>
+        <div class="lodestate">
+          <div class="loadmeta"></div>
+        </div>
+        <img src="img/event-center-bottom.png" alt="" class="loadabs i1" />
+        <img src="img/ac-shark.png" alt="" class="loadabs i2" />
+        <img src="img/ac-kai.png" alt="" class="loadabs i3" />
+      </div>
+    </div>
+
+    <main id="top">
+      <div class="mainVisual">
+        <h1>Web予約<br />お問い合わせ</h1>
+      </div>
+
+      <div class="wrap">
+        <p class="caption">
+          Webからの予約、<br />その他お問い合わせなどはこちらから！
+        </p>
+        <div class="innerLink">
+          <a href="#yoyaku"><img src="img/yoyaku.png" alt="" /></a>
+          <a href="#otoi"><img src="img/otoi.png" alt="" /></a>
+        </div>
+
+        <section id="yoyaku">
+          <h2 class="waveH2">Web予約</h2>
+          <!-- 予約フォーム -->
+          <form action="example.php" method="post" class="tiket">
+            <dl>
+              <div class="tiket-select">
+                <dt><h2>チケットの種類</h2></dt>
+                <dd>
+                  <div class="dd">
+                    <div class="tiketOp">
+                      <input type="checkbox" id="tiket1" class="tk-trigger" />
+                      <label for="tiket1" class="tk-label"
+                        >大人（高校生以上）<br />1,000円</label
+                      >
+                      <select name="tk1" id="tk-select1" class="tk-sel">
+                        <option value="0">0名(選択解除)</option>
+                        <option value="1">1名</option>
+                        <option value="2">2名</option>
+                        <option value="3">3名</option>
+                        <option value="4">4名</option>
+                        <option value="5">5名</option>
+                        <option value="6">6名</option>
+                      </select>
+                    </div>
+                    <div class="tiketOp">
+                      <input type="checkbox" id="tiket2" class="tk-trigger" />
+                      <label for="tiket2" class="tk-label"
+                        >子供（3才以上中学生まで）<br />400円</label
+                      >
+                      <select name="tk2" id="tk-select2" class="tk-sel">
+                        <option value="0">0名(選択解除)</option>
+                        <option value="1">1名</option>
+                        <option value="2">2名</option>
+                        <option value="3">3名</option>
+                        <option value="4">4名</option>
+                        <option value="5">5名</option>
+                        <option value="6">6名</option>
+                      </select>
+                    </div>
+                    <div class="tiketOp">
+                      <input type="checkbox" id="tiket3" class="tk-trigger" />
+                      <label for="tiket3" class="tk-label"
+                        >65才以上<br />720円</label
+                      >
+                      <select name="tk3" id="tk-select3" class="tk-sel">
+                        <option value="0">0名(選択解除)</option>
+                        <option value="1">1名</option>
+                        <option value="2">2名</option>
+                        <option value="3">3名</option>
+                        <option value="4">4名</option>
+                        <option value="5">5名</option>
+                        <option value="6">6名</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p class="atation">
+                    &#8251;年間パスポートはオンラインでの購入はできません。
+                  </p>
+                </dd>
+              </div>
+              <div class="date-time">
+                <dt><h2>日時指定</h2></dt>
+                <dd>
+                  <label>
+                    <h3>日にち</h3>
+                    <input type="date" name="date" id="inDate" required
+                  /></label>
+                  <label>
+                    <h3>時間（30分毎）</h3>
+                    <input
+                      type="time"
+                      name="time"
+                      id="inTime"
+                      step="1800"
+                      value="12:30"
+                      required
+                    />
+                  </label>
+                </dd>
+              </div>
+              <div class="pay-select">
+                <dt><h2>お支払方法</h2></dt>
+                <dd>
+                  <div class="pay">
+                    <label>
+                      <input
+                        type="radio"
+                        name="pay"
+                        value="cresit"
+                        class="radio"
+                      />クレジットカード
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="pay"
+                        value="paypay"
+                        class="radio"
+                      />Paypay
+                    </label>
+                    <label>
+                      <input
+                        type="radio"
+                        name="pay"
+                        value="conbini"
+                        class="radio"
+                      />コンビニ支払い
+                    </label>
+                  </div>
+                  <fieldset id="cresit">
+                    <label
+                      ><div class="labtitle">
+                        カード名義<span>&#8251;</span>
+                      </div>
+                      <input
+                        type="text"
+                        name="cresitname"
+                        placeholder="TARO TANAKA"
+                        required
+                    /></label>
+                    <label
+                      ><div class="labtitle">
+                        カード番号<span>&#8251;</span>
+                      </div>
+                      <input
+                        type="text"
+                        name="cresitnumber"
+                        placeholder="1234123412341234"
+                        required
+                    /></label>
+                    <label
+                      ><div class="labtitle">有効期限<span>&#8251;</span></div>
+                      <input type="month" name="cresitmouth" required />
+                    </label>
+                    <label>
+                      <div class="labtitle">
+                        セキュリティーコード<span>&#8251;</span>
+                      </div>
+                      <input
+                        type="text"
+                        name="cresitsecu"
+                        id="secucode"
+                        maxlength="3"
+                        placeholder="123"
+                        required
+                      />
+                    </label>
+                  </fieldset>
+                  <fieldset id="paypay">
+                    <label>
+                      <div class="labtitle">電話番号<span>&#8251;</span></div>
+                      <input
+                        type="tel"
+                        name="tel"
+                        id=""
+                        required
+                        placeholder="09012345678"
+                      />
+                    </label>
+                    <div class="button">確定後、Paypay決済画面へ進みます</div>
+                  </fieldset>
+                  <fieldset id="conbini">
+                    <label>
+                      <div class="labtitle">
+                        使用するコンビニ<span>&#8251;</span>
+                      </div>
+                      <select name="conbini-select" id="">
+                        <option value="seven">セブンイレブン</option>
+                        <option value="loson">ローソン</option>
+                        <option value="famima">ファミリーマート</option>
+                      </select>
+                    </label>
+                    <label>
+                      <div class="labtitle">
+                        メールアドレス<span>&#8251;</span>
+                      </div>
+                      <input
+                        type="email"
+                        name="email"
+                        id=""
+                        required
+                        placeholder="abc@any.com"
+                      />
+                    </label>
+                    <div class="button">メールで請求書が届きます</div>
+                  </fieldset>
+                </dd>
+              </div>
+
+              <div class="nametel">
+                <dt><h2>連絡先</h2></dt>
+                <dd>
+                  <div class="nameKanji">
+                    <h3>お名前</h3>
+                    <div class="namegroup">
+                      <label>
+                        <h4>性</h4>
+                        <input
+                          type="text"
+                          placeholder="田中"
+                          name="Nname"
+                          required
+                        />
+                      </label>
+                      <label>
+                        <h4>名</h4>
+                        <input
+                          type="text"
+                          placeholder="太郎"
+                          name="Nname"
+                          required
+                        />
+                      </label>
+                    </div>
+                  </div>
+                  <div class="nameKana">
+                    <h3>お名前（かな）</h3>
+                    <div class="namegroup">
+                      <label>
+                        <h4>せい</h4>
+                        <input
+                          type="text"
+                          placeholder="たなか"
+                          name="Nname"
+                          required
+                        />
+                      </label>
+                      <label>
+                        <h4>めい</h4>
+                        <input
+                          type="text"
+                          placeholder="たろう"
+                          name="Nname"
+                          required
+                        />
+                      </label>
+                    </div>
+                  </div>
+                  <div class="telmail">
+                    <label>
+                      電話番号<input
+                        type="tel"
+                        placeholder="09012345678"
+                        name="main-tel"
+                        required
+                      />
+                    </label>
+                    <label>
+                      メール<input
+                        type="email"
+                        placeholder="abc@abc.com"
+                        name="main-email"
+                        required
+                      />
+                    </label>
+                  </div>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="button">
+              <p>&#8251;入力項目はすべて必須です</p>
+
+              <button type="submit">
+                <input type="image" src="img/submit.png" alt="" />
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section id="otoi">
+          <h2 class="waveH2">お問い合わせ</h2>
+
+          <form action="example.php" method="post" class="otoi">
+            <div class="nametelotoi">
+              <div class="nameKanji">
+                <h3>お名前</h3>
+                <div class="namegroup">
+                  <label>
+                    <h4>性</h4>
+                    <input
+                      type="text"
+                      placeholder="田中"
+                      name="Nname"
+                      required
+                    />
+                  </label>
+                  <label>
+                    <h4>名</h4>
+                    <input
+                      type="text"
+                      placeholder="太郎"
+                      name="Nname"
+                      required
+                    />
+                  </label>
+                </div>
+              </div>
+              <div class="nameKana">
+                <h3>お名前（かな）</h3>
+                <div class="namegroup">
+                  <label>
+                    <h4>せい</h4>
+                    <input
+                      type="text"
+                      placeholder="たなか"
+                      name="Nname"
+                      required
+                    />
+                  </label>
+                  <label>
+                    <h4>めい</h4>
+                    <input
+                      type="text"
+                      placeholder="たろう"
+                      name="Nname"
+                      required
+                    />
+                  </label>
+                </div>
+              </div>
+              <div class="telmail">
+                <label>
+                  電話番号<input
+                    type="tel"
+                    placeholder="09012345678"
+                    name="main-tel"
+                    required
+                  />
+                </label>
+                <label>
+                  メール<input
+                    type="email"
+                    placeholder="abc@abc.com"
+                    name="main-email"
+                    required
+                  />
+                </label>
+              </div>
+            </div>
+
+            <label class="messageWrap">
+              <h3>内容</h3>
+              <textarea
+                name="message"
+                class="message"
+                rows="8"
+                placeholder="お問い合わせ内容を入力"
+                required
+              ></textarea>
+            </label>
+
+            <div class="button">
+              <p>&#8251;入力項目はすべて必須です</p>
+              <button type="submit">
+                <input type="image" src="img/submit.png" alt="" />
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="js/script.js"></script>
+    <script>
+      document.querySelectorAll(".tiketOp").forEach((option) => {
+        const tri = option.querySelector(".tk-trigger");
+        const label = option.querySelector(".tk-label");
+        const select = option.querySelector(".tk-sel");
+
+        label.addEventListener("click", (e) => {
+          if (!tri.checked) {
+            setTimeout(() => {
+              select.value = "1";
+            }, 0);
+          } else {
+            select.value = "0";
+          }
+        });
+
+        select.addEventListener("change", (e) => {
+          if (e.target.value === "0") {
+            tri.checked = false;
+          }
+        });
+      });
+
+      //
+      window.addEventListener("DOMContentLoaded", () => {
+        const today = new Date();
+
+        const yyyy = today.getFullYear();
+        const mm = String(today.getMonth() + 1).padStart(2, "0");
+        const dd = String(today.getDate()).padStart(2, "0");
+
+        const formattedD = `${yyyy}-${mm}-${dd}`;
+
+        const inDate = document.getElementById("inDate");
+
+        inDate.value = formattedD;
+        inDate.min = formattedD;
+      });
+
+      //
+      const radios = document.querySelectorAll(".radio");
+      radios.forEach((radio) => {
+        radio.addEventListener("change", function () {
+          document
+            .querySelectorAll("#cresit, #paypay, #conbini")
+            .forEach((fieldSet) => {
+              fieldSet.classList.remove("active");
+            });
+
+          document.getElementById(this.value).classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>
