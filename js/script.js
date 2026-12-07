@@ -86,22 +86,50 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 // slideshow******************************************************************************************
-let current = 0;
+const slides = document.querySelectorAll("#mainVisual .slide");
+const prev = document.getElementById("prev");
+const next = document.getElementById("next");
 
-// 4秒ごとに繰り返し
-setInterval(() => {
-  const slides = document.querySelectorAll("#mainVisual .slide");
+if (slides.length > 0 && prev && next) {
+  let current = 0;
+  let timer = null;
 
-  // もし取得したセレクタが0なら中止
-  if (slides.length === 0) {
-    return;
+  function slide(index) {
+    slides.forEach((slide) => slide.classList.remove("active"));
+    slides[index].classList.add("active");
+  }
+  // 4秒ごとに繰り返し
+
+  function autoPlay() {
+    if (timer) clearInterval(timer);
+
+    timer = setInterval(() => {
+      // current番目のslidesからactiveクラスを取り除きcurretに1を足すことでつぎのslidesに移る。% slides.lengthとすることで計算結果が合計数と同じになったら0にする。
+      slides[current].classList.remove("active");
+      current = (current + 1) % slides.length;
+      slides[current].classList.add("active");
+    }, 4000);
   }
 
-  // current番目のslidesからactiveクラスを取り除きcurretに1を足すことでつぎのslidesに移る。% slides.lengthとすることで計算結果が合計数と同じになったら0にする。
-  slides[current].classList.remove("active");
-  current = (current + 1) % slides.length;
-  slides[current].classList.add("active");
-}, 4000);
+  function reset() {
+    clearInterval(timer);
+    autoPlay();
+  }
+
+  next.addEventListener("click", () => {
+    current = (current + 1) % slides.length;
+    slide(current);
+    autoPlay();
+  });
+
+  prev.addEventListener("click", () => {
+    current = (current - 1 + slides.length) % slides.length;
+    slide(current);
+    autoPlay();
+  });
+
+  autoPlay();
+}
 
 // nowtime***************************************************
 function setTime() {

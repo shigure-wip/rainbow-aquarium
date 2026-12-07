@@ -102,10 +102,33 @@ body {
       align-items: start;
     }
   }
+
+  .arow {
+    div {
+      position: absolute;
+      z-index: 10;
+      width: 28px;
+      height: 80px;
+      background: rgba(106, 141, 160, 0.5);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: normal;
+      top: 50%;
+      color: #fff;
+      cursor: pointer;
+    }
+    #prev {
+      left: 16px;
+    }
+    #next {
+      right: 16px;
+    }
+  }
 }
 
 /* header&nav @media************************************* */
-@media (max-width: 1024px) {
+@media (max-width: 1228px) {
   .main-visual-text {
     .main-time {
       right: 8%;

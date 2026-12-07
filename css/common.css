@@ -59,9 +59,9 @@ header {
 
 .toform {
   width: 12%;
-  max-width: 96px;
+  max-width: 64px;
   position: fixed;
-  top: 24%;
+  top: 20%;
   right: 0;
 }
 
