@@ -39,27 +39,32 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// ローディング完了時の動作レシピ
+// ローディング完了時の動作レシピ***************************************
 function onAllLoaded() {
   const loadingView = document.getElementById("loding");
   const loadingState = document.getElementById("lodingText");
 
+  // まずloadedクラスを挿入し最初にやりたい動きをする
   loadingView.classList.add("loaded");
   loadingState.textContent = "読み込み完了";
 
+  // 1.2秒後ローディング画面をどける。（猶予を持たせるのは読み込み完了動作をしっかりするため。でも邪魔にならない長さにする。）
   setTimeout(() => {
     loadingView.classList.add("finish");
-  }, 800);
+  }, 1200);
 }
 
-// 共通html読込
+// 共通html読込********************************************************************************
 document.addEventListener("DOMContentLoaded", async () => {
   // @ts-ignore
   const loadHTML = async (selector, file) => {
     const target = document.querySelector(selector);
+    // もしセレクターが存在しなければ中止
     if (!target) return;
     try {
+      // fileをファッチするまで待つ動作を代入
       const response = await fetch(file);
+      // ファッチ出来たらファッチしたファイルをテキストに変換しhtmlに代入
       if (response.ok) {
         const data = await response.text();
         target.innerHTML = data;
@@ -69,36 +74,43 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   };
 
+  // 読み込みhtml内にjs動作を置かなければいけないので、それらの処理はhtmlを読み込むまで待たせる
   await loadHTML("#header", "./common/header.html");
   await loadHTML("#footer", "./common/footer.html");
 
   setTime();
+  // ↓setTimeを1分ごとに繰り返す
   setInterval(setTime, 60000);
   hum();
   toTop();
 });
 
-// slideshow
+// slideshow******************************************************************************************
 let current = 0;
 
-setInterval(function () {
+// 4秒ごとに繰り返し
+setInterval(() => {
   const slides = document.querySelectorAll("#mainVisual .slide");
 
+  // もし取得したセレクタが0なら中止
   if (slides.length === 0) {
     return;
   }
 
+  // current番目のslidesからactiveクラスを取り除きcurretに1を足すことでつぎのslidesに移る。% slides.lengthとすることで計算結果が合計数と同じになったら0にする。
   slides[current].classList.remove("active");
   current = (current + 1) % slides.length;
   slides[current].classList.add("active");
 }, 4000);
 
-// nowtime
+// nowtime***************************************************
 function setTime() {
   const hour = new Date().getHours();
   const times = document.querySelectorAll("#status, #sp-status");
+  // ↑2つのidを取得しているのはスマホ画面にした時に別表示と入れ替えているため。
 
   times.forEach(function (time) {
+    // もし取得した時間が10以上であり17未満だった場合openというテキストを入れ、文字色を青に。そうでないならcloseにし黒にする
     if (hour >= 10 && hour < 17) {
       time.textContent = "OPEN";
       time.style.color = "#4386dc";
@@ -109,22 +121,25 @@ function setTime() {
   });
 }
 
-// hummenu
+// ハンバーガーメニューの開閉***************************************************
 function hum() {
   const menu = document.getElementById("hummenu");
   const nav = document.getElementById("humnav");
 
+  // メニューボタンがクリックされるたびにボタンとナビにopenクラスを付けたり外したりするだけのシンプルな機構。頑張るのはcssだけ。
   menu.addEventListener("click", function () {
     menu.classList.toggle("open");
     nav.classList.toggle("open");
   });
 }
 
-// totopの表示
+// totopの表示***************************************************
 function toTop() {
   const totop = document.getElementById("totop");
   const hei = 200;
+  // ↑heiに入れてるのは基準となるpx数。
 
+  // windowを監視し、scrollが発生したら、発生した量に応じて付け外しする。
   window.addEventListener("scroll", () => {
     totop.classList.toggle("active", window.scrollY > hei);
   });
